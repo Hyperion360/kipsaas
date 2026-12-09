@@ -297,6 +297,8 @@ final class ControlApp
             http_response_code(404);
             $view('error.php', ['title' => $lang['not_found_heading'], 'message' => $lang['not_found_body']]);
         } catch (CsrfFailed) {
+            // Logged without the token, so probing and expiry rates stay visible.
+            error_log('saas: csrf rejected');
             // An operator pack that predates these keys still gets a 403.
             http_response_code(403);
             $view('error.php', ['title' => $lang['csrf_failed_heading'] ?? 'Form expired',
