@@ -22,7 +22,7 @@ resolves with no repository configuration. Commands below run against
 this checkout as-is.
 
 Note on the framework constraint: composer.json requires
-`kip/framework: ^0.5.0`, resolved from Kip's Packagist listing
+`kip/framework: ^0.8.0`, resolved from Kip's Packagist listing
 (https://packagist.org/packages/kip/framework). Before that listing
 existed, every composer.json requiring it had to carry a VCS repository
 stanza, because Composer does not inherit repositories from
