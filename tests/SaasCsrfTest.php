@@ -20,4 +20,18 @@ final class SaasCsrfTest extends TestCase
         $this->expectException(\KipSaaS\CsrfFailed::class);
         Csrf::check($a . 'x'); // forged fails
     }
+
+    public function test_a_missing_token_fails_the_check(): void
+    {
+        $_SESSION = ['csrf' => Csrf::token()];
+        $this->expectException(\KipSaaS\CsrfFailed::class);
+        Csrf::check(null); // a form posted without the field
+    }
+
+    public function test_a_session_without_a_token_fails_even_an_empty_post(): void
+    {
+        $_SESSION = []; // expired session: nothing to compare against
+        $this->expectException(\KipSaaS\CsrfFailed::class);
+        Csrf::check('');
+    }
 }

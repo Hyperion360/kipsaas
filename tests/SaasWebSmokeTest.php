@@ -650,6 +650,28 @@ PHP);
         }
     }
 
+    public function test_an_operator_pack_without_the_csrf_keys_still_gets_a_403(): void
+    {
+        // An operator pack copied before the csrf_failed keys existed must
+        // not turn a stale form back into a 500: the code falls back to the
+        // English heading and body.
+        $dir = $this->scratch();
+        mkdir($dir . '/data', 0777, true);
+        mkdir($dir . '/tenants', 0777, true);
+        mkdir($dir . '/lang', 0777, true);
+        $pack = (string) file_get_contents(dirname(__DIR__) . '/lang/en.php');
+        $pack = (string) preg_replace("/^\\s*'csrf_failed_(heading|body)' => .*\\n/m", '', $pack);
+        self::assertStringNotContainsString('csrf_failed', $pack);
+        file_put_contents($dir . '/lang/en.php', $pack);
+        $this->writeConfig($dir, "    'lang' => 'en',\n    'lang_dir' => " . var_export($dir . '/lang', true) . ",\n");
+        $this->bootServer(8128, $dir . '/config.php');
+
+        [$status, $body] = $this->http(8128, 'POST', '/start', ['csrf' => str_repeat('0', 64)]);
+        self::assertSame(403, $status);
+        self::assertStringContainsString('Form expired', $body);
+        self::assertStringContainsString('reload the page', $body);
+    }
+
     public function test_signature_helper_agrees_with_the_engine(): void
     {
         // sanity for the smoke's own signing: the engine accepts what we minted
