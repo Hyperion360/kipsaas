@@ -296,6 +296,11 @@ final class ControlApp
             }
             http_response_code(404);
             $view('error.php', ['title' => $lang['not_found_heading'], 'message' => $lang['not_found_body']]);
+        } catch (CsrfFailed) {
+            // An operator pack that predates these keys still gets a 403.
+            http_response_code(403);
+            $view('error.php', ['title' => $lang['csrf_failed_heading'] ?? 'Form expired',
+                'message' => $lang['csrf_failed_body'] ?? 'This form expired. Go back, reload the page, and submit it again.']);
         } catch (\Throwable $e) {
             error_log('saas: ' . $e->getMessage());
             http_response_code(500);

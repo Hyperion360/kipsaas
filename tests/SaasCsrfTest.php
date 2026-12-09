@@ -17,7 +17,7 @@ final class SaasCsrfTest extends TestCase
         self::assertStringContainsString('name="csrf"', Csrf::field());
         $_SESSION['csrf'] = $a;
         Csrf::check($a); // valid passes
-        $this->expectException(\RuntimeException::class);
+        $this->expectException(\KipSaaS\CsrfFailed::class);
         Csrf::check($a . 'x'); // forged fails
     }
 }

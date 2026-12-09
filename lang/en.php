@@ -38,6 +38,8 @@ return [
     'not_found_body' => 'Nothing lives at that address.',
     'error_heading' => 'Something broke',
     'error_body' => 'We hit an error and logged it. Try again in a moment.',
+    'csrf_failed_heading' => 'Form expired',
+    'csrf_failed_body' => 'This form expired. Go back, reload the page, and submit it again.',
     'rate_limited_heading' => 'Too many requests',
     'rate_limited_body' => 'Too many attempts from your address; try again in a while.',
     'footer_start' => 'Start your own site',

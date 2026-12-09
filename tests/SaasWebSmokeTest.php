@@ -637,6 +637,19 @@ PHP);
         self::assertStringContainsString('Too many', $body);
     }
 
+    public function test_a_failed_csrf_check_is_a_403_with_a_retry_message(): void
+    {
+        // A stale tab or an expired session posts a token the server no
+        // longer holds. That is the visitor's form going out of date, not a
+        // server fault: a 403 that says to reload, never the 500 error page.
+        foreach (['/start', '/verify/claim', '/billing/portal'] as $path) {
+            [$status, $body] = $this->http(8097, 'POST', $path, ['csrf' => str_repeat('0', 64), 'email' => 'x@example.test']);
+            self::assertSame(403, $status, $path);
+            self::assertStringContainsString('reload', $body, $path);
+            self::assertStringNotContainsString('Something broke', $body, $path);
+        }
+    }
+
     public function test_signature_helper_agrees_with_the_engine(): void
     {
         // sanity for the smoke's own signing: the engine accepts what we minted

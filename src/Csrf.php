@@ -18,7 +18,7 @@ final class Csrf
     public static function check(?string $given): void
     {
         if (!is_string($given) || !isset($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], $given)) {
-            throw new \RuntimeException('csrf check failed');
+            throw new CsrfFailed('csrf check failed');
         }
     }
 }
