@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
+### Added
+- Optional generic map publisher and route-change callbacks for webhooks.
+
+### Changed
+- Require kip/framework ^0.8.0 (engine and demo), tested against v0.8.0.
+
+### Fixed
+- Roll back failed event transitions and stop fixture web servers between tests.
+
 ## [0.2.1] - 2026-11-13
 
 ### Added
