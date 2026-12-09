@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2c5949bbdbdafec9f42edd23cdd692a4",
+    "content-hash": "1f092c45a89867a00348a6c828a07040",
     "packages": [
         {
             "name": "kip/framework",
-            "version": "v0.5.0",
+            "version": "v0.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Hyperion360/kip.git",
-                "reference": "2deab2bcedf7d80dc5a07681fd128f6237fa7602"
+                "reference": "e3a21053e7b933687468326b3039e02501ffe4e3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Hyperion360/kip/zipball/2deab2bcedf7d80dc5a07681fd128f6237fa7602",
-                "reference": "2deab2bcedf7d80dc5a07681fd128f6237fa7602",
+                "url": "https://api.github.com/repos/Hyperion360/kip/zipball/e3a21053e7b933687468326b3039e02501ffe4e3",
+                "reference": "e3a21053e7b933687468326b3039e02501ffe4e3",
                 "shasum": ""
             },
             "require": {
@@ -39,27 +39,7 @@
                     "Kip\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Kip\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "check-docs": [
-                    "@php scripts/check-docs.php"
-                ],
-                "lint": [
-                    "@php vendor/bin/phpstan analyse --no-progress --memory-limit=256M"
-                ],
-                "test": [
-                    "@php vendor/bin/phpunit"
-                ],
-                "check": [
-                    "@lint",
-                    "@check-docs",
-                    "@test"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -74,7 +54,8 @@
                 "issues": "https://github.com/Hyperion360/kip/issues",
                 "source": "https://github.com/Hyperion360/kip"
             },
-            "time": "2026-10-06T06:49:55+00:00"
+            "time": "2026-12-07T16:51:31+00:00",
+            "published-time": "2026-12-07T16:52:52+00:00"
         }
     ],
     "packages-dev": [
@@ -1852,5 +1833,5 @@
         "php": ">=8.3"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }
