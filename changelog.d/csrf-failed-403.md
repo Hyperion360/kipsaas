@@ -1,1 +1,0 @@
-Fixed: A failed CSRF check on a control form (stale tab, expired session) now answers 403 with a reload hint instead of the 500 error page, and logs the rejection without the token. New lang keys `csrf_failed_heading` and `csrf_failed_body`; packs without them fall back to English.
