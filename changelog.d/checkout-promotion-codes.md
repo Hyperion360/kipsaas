@@ -1,1 +1,0 @@
-Added: opt-in `stripe_allow_promotion_codes` config opens Stripe's promotion-code box on checkout sessions, so operators can hand out dashboard coupons (single-use codes at matched or discounted rates) without changing the price catalog.
