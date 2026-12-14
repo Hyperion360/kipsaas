@@ -31,6 +31,11 @@ return [
     // promotion-code box so a customer can redeem a coupon created in the
     // Stripe dashboard (e.g. a single-use code at a matched or discounted
     // rate). A coupon with duration=forever keeps the discount on renewal.
+    // Strict boolean (true only). While it is on, ANY active promotion code
+    // in the Stripe account that is not customer-restricted or product-
+    // scoped (coupon applies_to) is redeemable at this checkout, not just
+    // the codes you meant to hand out: make every code single-use,
+    // customer-bound, or limited with applies_to.
     'stripe_allow_promotion_codes' => false,
     // Automated custom domains (Cloudflare for SaaS). Present = domain:add
     // registers a custom hostname and domain:verify waits for Cloudflare's
