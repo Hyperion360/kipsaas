@@ -53,6 +53,26 @@ final class SaasStripeTest extends TestCase
         self::assertSame('true', $http->calls[0]['form']['allow_promotion_codes']);
     }
 
+    public function test_checkout_session_ignores_truthy_string_config_values(): void
+    {
+        $http = new class implements StripeHttp {
+            public array $calls = [];
+            public function post(string $path, array $form): array
+            {
+                $this->calls[] = ['path' => $path, 'form' => $form];
+                return ['id' => 'cs_3', 'url' => 'https://checkout.stripe.com/c/pay/cs_3'];
+            }
+        };
+        // The flag is a boolean config key. A string like 'false' must not
+        // enable the promotion-code box through truthiness (pentest F2).
+        $client = new StripeClient($http, [
+            'control_base_url' => 'https://control.saas.example.test',
+            'stripe_allow_promotion_codes' => 'false',
+        ]);
+        $client->checkoutSession(['id' => 9, 'owner_email' => 'ow@example.test'], 'price_x');
+        self::assertArrayNotHasKey('allow_promotion_codes', $http->calls[0]['form']);
+    }
+
     public function test_portal_session_uses_customer_and_return_url(): void
     {
         $http = new class implements StripeHttp {

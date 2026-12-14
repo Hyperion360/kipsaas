@@ -24,7 +24,8 @@ final class StripeClient
         // Opt-in: Stripe shows its promotion-code box on checkout, so the
         // operator can hand out dashboard coupons (e.g. a single-use code at
         // a matched or discounted rate) without a second price catalog.
-        if (!empty($this->config['stripe_allow_promotion_codes'])) {
+        // Strict boolean: a truthy string like 'false' must not enable it.
+        if (($this->config['stripe_allow_promotion_codes'] ?? null) === true) {
             $params['allow_promotion_codes'] = 'true';
         }
         $session = $this->http->post('/v1/checkout/sessions', $params);
