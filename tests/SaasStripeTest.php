@@ -32,6 +32,25 @@ final class SaasStripeTest extends TestCase
         self::assertSame('price_x', $call['form']['line_items[0][price]']);
         self::assertSame('7', $call['form']['subscription_data[metadata][tenant_id]']);
         self::assertSame('https://control.saas.example.test/billing/return', $call['form']['success_url']);
+        self::assertArrayNotHasKey('allow_promotion_codes', $call['form']);
+    }
+
+    public function test_checkout_session_opens_promotion_codes_when_configured(): void
+    {
+        $http = new class implements StripeHttp {
+            public array $calls = [];
+            public function post(string $path, array $form): array
+            {
+                $this->calls[] = ['path' => $path, 'form' => $form];
+                return ['id' => 'cs_2', 'url' => 'https://checkout.stripe.com/c/pay/cs_2'];
+            }
+        };
+        $client = new StripeClient($http, [
+            'control_base_url' => 'https://control.saas.example.test',
+            'stripe_allow_promotion_codes' => true,
+        ]);
+        $client->checkoutSession(['id' => 8, 'owner_email' => 'ow@example.test'], 'price_x');
+        self::assertSame('true', $http->calls[0]['form']['allow_promotion_codes']);
     }
 
     public function test_portal_session_uses_customer_and_return_url(): void

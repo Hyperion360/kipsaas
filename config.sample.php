@@ -27,6 +27,11 @@ return [
                 'reload' => false],
     'stripe_secret' => getenv('SAAS_STRIPE_SECRET') ?: '',
     'stripe_webhook_secret' => getenv('SAAS_STRIPE_WEBHOOK_SECRET') ?: '',
+    // true adds allow_promotion_codes to checkout sessions: Stripe shows its
+    // promotion-code box so a customer can redeem a coupon created in the
+    // Stripe dashboard (e.g. a single-use code at a matched or discounted
+    // rate). A coupon with duration=forever keeps the discount on renewal.
+    'stripe_allow_promotion_codes' => false,
     // Automated custom domains (Cloudflare for SaaS). Present = domain:add
     // registers a custom hostname and domain:verify waits for Cloudflare's
     // active certificate (the customer adds one CNAME at their own DNS);

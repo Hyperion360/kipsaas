@@ -11,7 +11,7 @@ final class StripeClient
     public function checkoutSession(array $tenant, string $priceId): string
     {
         $base = rtrim((string) $this->config['control_base_url'], '/');
-        $session = $this->http->post('/v1/checkout/sessions', [
+        $params = [
             'mode' => 'subscription',
             'success_url' => $base . '/billing/return',
             'cancel_url' => $base . '/start',
@@ -20,7 +20,14 @@ final class StripeClient
             'line_items[0][price]' => $priceId,
             'line_items[0][quantity]' => 1,
             'subscription_data[metadata][tenant_id]' => (string) $tenant['id'],
-        ]);
+        ];
+        // Opt-in: Stripe shows its promotion-code box on checkout, so the
+        // operator can hand out dashboard coupons (e.g. a single-use code at
+        // a matched or discounted rate) without a second price catalog.
+        if (!empty($this->config['stripe_allow_promotion_codes'])) {
+            $params['allow_promotion_codes'] = 'true';
+        }
+        $session = $this->http->post('/v1/checkout/sessions', $params);
         return (string) $session['url'];
     }
 
